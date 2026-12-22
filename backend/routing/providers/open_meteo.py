@@ -2,6 +2,7 @@ import logging, os, time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import httpx
 from django.core.cache import cache
+from routing.providers.weatherapi import WeatherApi
 log=logging.getLogger(__name__)
 class OpenMeteo:
     endpoint='https://api.open-meteo.com/v1/forecast'
@@ -45,4 +46,8 @@ class OpenMeteo:
                 for (index,lon,lat),value in zip(batch,values):
                     results[index]=value
                     if not isinstance(value,Exception): cache.set(f'weather:{lat:.3f}:{lon:.3f}',value,1800)
+        failed=[i for i,value in enumerate(results) if isinstance(value,Exception)]
+        if failed and WeatherApi.key and not cache.get('weatherapi:cooldown'):
+            fallback=WeatherApi().many([points[i] for i in failed])
+            for index,value in zip(failed,fallback): results[index]=value
         return results

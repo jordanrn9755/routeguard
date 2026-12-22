@@ -15,6 +15,8 @@ services:
         sync: false
       - key: GRAPHHOPPER_API_KEY
         sync: false
+      - key: WEATHERAPI_KEY
+        sync: false
       - key: OPEN_METEO_BATCH_SIZE
         value: "20"
       - key: OPEN_METEO_MAX_CONCURRENCY
