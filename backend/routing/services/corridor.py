@@ -26,6 +26,7 @@ def frames(points, forecasts, load_lbs, start_time, hours=49):
         wanted=(start.timestamp()+offset*3600)
         features=[]
         for (lon,lat),hourly in zip(points,forecasts):
+            if isinstance(hourly,Exception): continue
             times=hourly.get('time',[])
             iso=datetime.fromtimestamp(wanted,tz=timezone.utc).strftime('%Y-%m-%dT%H:00')
             idx=times.index(iso) if iso in times else -1
