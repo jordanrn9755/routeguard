@@ -1,0 +1,6 @@
+/.env
+/.env.example
+/INTERVIEW_NOTES.md
+/LOOM_SCRIPT.md
+/docker-compose.yml
+/nginx
